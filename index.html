@@ -118,6 +118,13 @@
   details p { color: var(--muted); }
   details a { color: var(--blue); }
 
+  [hidden] { display: none !important; }
+  button.btn { font: inherit; font-weight: 700; cursor: pointer; }
+  h2.choose { font-size: 1.15rem; margin: 0 0 .8rem; }
+  .choice-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn.choice { flex: 1 1 12rem; text-align: center; font-size: 1.1rem; padding: 1rem 1.3rem; }
+  .btn.choice[aria-expanded="true"] { background: transparent; color: var(--blue); }
+  #android-steps { margin-top: 1.75rem; }
   .small { color: var(--muted); font-size: .96rem; margin: 1.5rem 0 0; }
   .signoff { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .signoff p { margin: 1.25rem 0 0; }
@@ -136,43 +143,40 @@
 </header>
 
 <main class="wrap">
-  <h1>Hallo und herzlich willkommen zum Test von <a href="http://haltestelle.net/" target="_blank" rel="noopener">Haltestelle.net</a>!</h1>
-  <p class="lead">Danke, dass du dir Zeit zum Testen nimmst. :)<br>Das dauert etwa 2 Minuten. Du brauchst ein Android-Handy. Bitte mach die drei Schritte in dieser Reihenfolge.</p>
+  <h1>Willkommen zum Test von <a href="http://haltestelle.net/" target="_blank" rel="noopener">Haltestelle.net</a>!</h1>
+  <p class="lead">Danke, dass du dir Zeit zum Testen nimmst. :)</p>
 
-  <div class="info">
-    <span class="tag">Wichtig</span>
-    Nimm in Schritt 1 die Google-Adresse, mit der dein Handy im Play Store angemeldet ist.
-    Du findest sie so: Play Store öffnen, oben rechts auf dein Profilbild tippen. Dort steht die Adresse.
+  <h2 class="choose">Welches Handy hast du?</h2>
+  <div class="choice-row">
+    <a class="btn choice" href="https://testflight.apple.com/join/Nz4PuFas" target="_blank" rel="noopener">iPhone (iOS)</a>
+    <button class="btn choice" type="button" id="android-btn" aria-expanded="false" aria-controls="android-steps">Android</button>
   </div>
+  <p class="small">Mit iPhone kommst du direkt zu TestFlight. Mit Android schickst du mir kurz eine Mail.</p>
 
-  <ol>
-    <li class="step">
-      <h2>Von Google freischalten lassen</h2>
-      <p>Tippe auf den Knopf und dann auf „Gruppe beitreten“. Damit weiß Google, dass du die App früher ausprobieren darfst.</p>
-      <a class="btn" id="group-link" href="#" target="_blank" rel="noopener">Freischalten</a>
-    </li>
-    <li class="step">
-      <h2>Tester werden</h2>
-      <p>Tippe auf den Knopf und dann auf „Tester werden“. Das kann nach Schritt 1 ein paar Minuten dauern, bis es klappt.</p>
-      <a class="btn" id="test-link" href="#" target="_blank" rel="noopener">Tester werden</a>
-    </li>
-    <li class="step">
-      <h2>App installieren</h2>
-      <p>Auf der Seite aus Schritt 2 findest du den Knopf „Im Google Play Store herunterladen“. Danach lässt sich die App ganz normal installieren und öffnen.</p>
-    </li>
-  </ol>
+  <div id="android-steps" hidden>
+    <div class="info">
+      <span class="tag">Wichtig</span>
+      Schreib mir die Google-Adresse, mit der dein Handy im Play Store angemeldet ist.
+      Du findest sie so: Play Store öffnen, oben rechts auf dein Profilbild tippen. Dort steht die Adresse.
+    </div>
 
-  <details>
-    <summary>Es klappt nicht? Das hilft meistens</summary>
-    <ul>
-      <li><strong>„Seite nicht gefunden“ oder „Kein Zugriff“:</strong> Schritt 1 fehlt noch, oder du bist mit einer anderen Google-Adresse angemeldet. Mach Schritt 1 mit der Adresse aus dem Play Store und warte ein paar Minuten.</li>
-      <li><strong>Mehrere Google-Konten auf dem Handy:</strong> Tippe oben rechts auf deinen Kreis und wähle dasselbe Konto wie im Play Store.</li>
-      <li><strong>Die App erscheint nicht im Play Store:</strong> Öffne den Link aus Schritt 2 noch einmal und tippe auf „Tester werden“.</li>
-    </ul>
-    <p>Sonst schreib mir einfach: <a href="mailto:info@haltestelle.net">info@haltestelle.net</a></p>
-  </details>
+    <ol>
+      <li class="step">
+        <h2>Schreib mir deine Google-Adresse</h2>
+        <p>Klicke auf Mail senden und schick mir deine E-Mail Adresse, die du auch auf deinem Android-Handy nutzt.</p>
+        <a class="btn" id="mail-link" href="mailto:info@haltestelle.net">Mail senden</a>
+      </li>
+    </ol>
 
-  <p class="small">Du hast ein iPhone? Schreib mir kurz, dann bekommst du einen anderen Link.</p>
+    <details>
+      <summary>Es klappt nicht? Das hilft meistens</summary>
+      <ul>
+        <li><strong>Der Mail-Knopf öffnet nichts:</strong> Schreib mir einfach eine Mail an <a href="mailto:info@haltestelle.net">info@haltestelle.net</a> mit deiner Google-Adresse.</li>
+        <li><strong>„Seite nicht gefunden“ oder „Kein Zugriff“:</strong> Dann bist du mit einer anderen Google-Adresse angemeldet als der, die du mir geschickt hast. Tippe oben rechts auf deinen Kreis und wähle dasselbe Konto wie im Play Store.</li>
+        <li><strong>Die App erscheint nicht im Play Store:</strong> Öffne den Link aus meiner Antwort noch einmal und tippe auf „Tester werden“.</li>
+      </ul>
+    </details>
+  </div>
 
   <section class="signoff">
     <a class="btn ghost" href="mailto:info@haltestelle.net">Kontakt aufnehmen</a>
@@ -181,13 +185,31 @@
 </main>
 
 <script>
-  // Nur diese beiden Links anpassen:
+  // Optional: Link zu einem Google-Formular. Wenn gesetzt, öffnet der Knopf in Schritt 1 das Formular statt einer Mail.
   var CONFIG = {
-    groupUrl: "https://groups.google.com/g/haltestelle-net",
-    testUrl: "https://play.google.com/store/apps/details?id=net.haltestelle.app"
+    formUrl: ""
   };
-  document.getElementById("group-link").href = CONFIG.groupUrl;
-  document.getElementById("test-link").href = CONFIG.testUrl;
+
+  var mailLink = document.getElementById("mail-link");
+  if (CONFIG.formUrl) {
+    mailLink.href = CONFIG.formUrl;
+    mailLink.textContent = "Formular öffnen";
+    mailLink.target = "_blank";
+    mailLink.rel = "noopener";
+  } else {
+    var subject = "Android-Test Haltestelle.net";
+    var body = "Hey, meine Google-Adresse ist: ";
+    mailLink.href = "mailto:info@haltestelle.net?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  var androidBtn = document.getElementById("android-btn");
+  var androidSteps = document.getElementById("android-steps");
+  androidBtn.addEventListener("click", function () {
+    androidSteps.hidden = false;
+    androidBtn.setAttribute("aria-expanded", "true");
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    androidSteps.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  });
 </script>
 </body>
 </html>
