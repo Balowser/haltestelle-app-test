@@ -3,214 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teste Haltestelle.net – so geht's</title>
+<title>haltestelle.net: App und Website</title>
+<meta name="description" content="haltestelle.net gibt es für iPhone, Android und im Browser.">
 <style>
   :root {
     --bg: #17181a;
-    --bar: #1c1d1f;
-    --panel: #1e1f22;
     --line: #2f3033;
     --ink: #ececee;
     --muted: #b3b6bb;
     --blue: #7ca4ef;
     --blue-ink: #0f1a30;
     --amber: #f5b53d;
-    --teal: #54c7a5;
-    --teal-bg: #1a2723;
     --mono: "Courier New", Courier, "Liberation Mono", monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: light) {
     :root {
       --bg: #f5f6f7;
-      --bar: #ffffff;
-      --panel: #ffffff;
       --line: #d9dbde;
       --ink: #1a1b1d;
       --muted: #52565c;
       --blue: #2f5fcf;
       --blue-ink: #ffffff;
       --amber: #b86e00;
-      --teal: #0d7a5f;
-      --teal-bg: #e6f4ef;
     }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 1.0625rem;
-    line-height: 1.55;
-  }
-  a { color: inherit; }
-  a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-
-  .bar { background: var(--bar); border-bottom: 1px solid var(--line); }
-  .wrap { max-width: 53rem; margin: 0 auto; padding: 0 1.25rem; }
-  .bar .wrap { padding-top: 1.1rem; padding-bottom: 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.75rem; }
-  .logo { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; text-decoration: none; letter-spacing: .01em; }
-  .logo span { color: var(--amber); }
-  .bar nav { display: flex; gap: 1.25rem; font-size: .98rem; }
-  .bar nav a { text-decoration: none; color: var(--ink); }
-  .bar nav a:hover { text-decoration: underline; }
-
-  main { padding-top: 2.25rem; padding-bottom: 4rem; }
-  h1 {
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: clamp(1.55rem, 5.5vw, 2.15rem);
-    line-height: 1.25;
-    margin: 0 0 1rem;
-  }
-  h1 a { text-decoration: none; color: var(--amber); }
-  h1 a:hover { text-decoration: underline; }
-  .lead { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
-
-  .info {
-    background: var(--teal-bg);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--teal);
-    border-radius: 4px;
-    padding: .9rem 1.1rem 1rem;
-    margin: 0 0 1.75rem;
-  }
-  .info .tag { display: block; font-family: var(--mono); font-weight: 700; font-size: .85rem; color: var(--teal); margin-bottom: .2rem; }
-
-  ol { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-  li.step {
-    counter-increment: step;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 1.15rem 1.25rem 1.3rem 4.1rem;
-    margin-bottom: .9rem;
-    position: relative;
-  }
-  li.step::before {
-    content: counter(step);
-    position: absolute; left: 1.15rem; top: 1.1rem;
-    width: 2.1rem; height: 2.1rem; border-radius: 4px;
-    background: var(--blue); color: var(--blue-ink);
-    font-family: var(--mono); font-weight: 700; font-size: 1.1rem;
-    display: grid; place-items: center;
-  }
-  li.step h2 { font-size: 1.1rem; margin: 0 0 .3rem; }
-  li.step p { margin: 0 0 .9rem; color: var(--muted); }
-
-  .btn {
-    display: inline-block; min-height: 2.9rem;
-    background: var(--blue); color: var(--blue-ink);
-    font-weight: 700; text-decoration: none;
-    padding: .75rem 1.3rem; border-radius: 4px;
-    border: 2px solid var(--blue);
-  }
-  .btn:hover { filter: brightness(1.08); }
-  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--muted); }
-  .btn.ghost:hover { border-color: var(--ink); filter: none; }
-
-  details { margin-top: 1.6rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .15rem 1.25rem; }
-  summary { cursor: pointer; font-weight: 700; padding: .85rem 0; }
-  details ul { padding-left: 1.2rem; margin: 0 0 1rem; color: var(--muted); }
-  details li { margin-bottom: .5rem; }
-  details p { color: var(--muted); }
-  details a { color: var(--blue); }
-
-  [hidden] { display: none !important; }
-  button.btn { font: inherit; font-weight: 700; cursor: pointer; }
-  h2.choose { font-size: 1.15rem; margin: 0 0 .8rem; }
-  .choice-row { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .btn.choice { flex: 1 1 12rem; text-align: center; font-size: 1.1rem; padding: 1rem 1.3rem; }
-  .btn.choice[aria-expanded="true"] { background: transparent; color: var(--blue); }
-  #android-steps { margin-top: 1.75rem; }
-  .small { color: var(--muted); font-size: .96rem; margin: 1.5rem 0 0; }
-  .signoff { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .signoff p { margin: 1.25rem 0 0; }
-  .signoff strong { font-family: var(--mono); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.55; }
+  main { max-width: 36rem; margin: 0 auto; padding: 3.5rem 1.25rem 3rem; }
+  h1 { font-family: var(--mono); font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.2; margin: 0 0 .4rem; }
+  h1 span { color: var(--amber); }
+  .lead { color: var(--muted); margin: 0 0 2rem; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li { border-bottom: 1px solid var(--line); }
+  li a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: 1.15rem .25rem; color: inherit; text-decoration: none; }
+  li strong { display: block; font-family: var(--mono); font-size: 1.2rem; }
+  li small { display: block; color: var(--muted); font-size: .95rem; }
+  .go { background: var(--blue); color: var(--blue-ink); font-weight: 700; font-size: .98rem; padding: .55rem 1rem; border-radius: 4px; min-width: 12rem; text-align: center; }
+  li a:hover .go { filter: brightness(1.08); }
+  a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  footer { margin-top: 2rem; color: var(--muted); font-size: .96rem; }
+  footer a { color: var(--blue); }
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="wrap">
-    <a class="logo" href="https://haltestelle.net/" target="_blank" rel="noopener">haltestelle<span>.net</span></a>
-    <nav aria-label="Navigation">
-      <a href="https://haltestelle.net/" target="_blank" rel="noopener">Zur Website</a>
-      <a href="mailto:info@haltestelle.net">Kontakt</a>
-    </nav>
-  </div>
-</header>
+<main>
+  <h1>haltestelle<span>.net</span></h1>
+  <p class="lead">ÖPNV Live für iPhone, Android und im Browser.</p>
 
-<main class="wrap">
-  <h1>Willkommen zum Test von <a href="http://haltestelle.net/" target="_blank" rel="noopener">Haltestelle.net</a>!</h1>
-  <p class="lead">Danke, dass du dir Zeit zum Testen nimmst. :)</p>
+  <ul>
+    <li>
+      <a href="https://apps.apple.com/de/app/haltestelle-net-%C3%B6pnv-live/id6837263706">
+        <span><strong>iPhone</strong><small>App für iOS</small></span>
+        <span class="go">Im App Store laden</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://play.google.com/store/apps/details?id=net.haltestelle.app">
+        <span><strong>Android</strong><small>App für Android</small></span>
+        <span class="go">Bei Google Play laden</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://haltestelle.net/">
+        <span><strong>Website</strong><small>Ohne Installation</small></span>
+        <span class="go">Im Browser öffnen</span>
+      </a>
+    </li>
+  </ul>
 
-  <h2 class="choose">Welches Handy hast du?</h2>
-  <div class="choice-row">
-    <a class="btn choice" href="https://testflight.apple.com/join/Nz4PuFas" target="_blank" rel="noopener">iPhone (iOS)</a>
-    <button class="btn choice" type="button" id="android-btn" aria-expanded="false" aria-controls="android-steps">Android</button>
-  </div>
-  <p class="small">Mit iPhone kommst du direkt zu TestFlight. Mit Android schickst du mir kurz eine Mail.</p>
-
-  <div id="android-steps" hidden>
-    <div class="info">
-      <span class="tag">Wichtig</span>
-      Schreib mir die Google-Adresse, mit der dein Handy im Play Store angemeldet ist.
-      Du findest sie so: Play Store öffnen, oben rechts auf dein Profilbild tippen. Dort steht die Adresse.
-    </div>
-
-    <ol>
-      <li class="step">
-        <h2>Schreib mir deine Google-Adresse</h2>
-        <p>Klicke auf Mail senden und schick mir deine E-Mail Adresse, die du auch auf deinem Android-Handy nutzt.</p>
-        <a class="btn" id="mail-link" href="mailto:info@haltestelle.net">Mail senden</a>
-      </li>
-    </ol>
-
-    <details>
-      <summary>Es klappt nicht? Das hilft meistens</summary>
-      <ul>
-        <li><strong>Der Mail-Knopf öffnet nichts:</strong> Schreib mir einfach eine Mail an <a href="mailto:info@haltestelle.net">info@haltestelle.net</a> mit deiner Google-Adresse.</li>
-        <li><strong>„Seite nicht gefunden“ oder „Kein Zugriff“:</strong> Dann bist du mit einer anderen Google-Adresse angemeldet als der, die du mir geschickt hast. Tippe oben rechts auf deinen Kreis und wähle dasselbe Konto wie im Play Store.</li>
-        <li><strong>Die App erscheint nicht im Play Store:</strong> Öffne den Link aus meiner Antwort noch einmal und tippe auf „Tester werden“.</li>
-      </ul>
-    </details>
-  </div>
-
-  <section class="signoff">
-    <a class="btn ghost" href="mailto:info@haltestelle.net">Kontakt aufnehmen</a>
-    <p>Danke und ganz liebe Grüße!<br><strong>Basti</strong></p>
-  </section>
+  <footer>Fragen? <a href="mailto:info@haltestelle.net">info@haltestelle.net</a></footer>
 </main>
-
-<script>
-  // Optional: Link zu einem Google-Formular. Wenn gesetzt, öffnet der Knopf in Schritt 1 das Formular statt einer Mail.
-  var CONFIG = {
-    formUrl: ""
-  };
-
-  var mailLink = document.getElementById("mail-link");
-  if (CONFIG.formUrl) {
-    mailLink.href = CONFIG.formUrl;
-    mailLink.textContent = "Formular öffnen";
-    mailLink.target = "_blank";
-    mailLink.rel = "noopener";
-  } else {
-    var subject = "Android-Test Haltestelle.net";
-    var body = "Hey, meine Google-Adresse ist: ";
-    mailLink.href = "mailto:info@haltestelle.net?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  }
-
-  var androidBtn = document.getElementById("android-btn");
-  var androidSteps = document.getElementById("android-steps");
-  androidBtn.addEventListener("click", function () {
-    androidSteps.hidden = false;
-    androidBtn.setAttribute("aria-expanded", "true");
-    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    androidSteps.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-  });
-</script>
 </body>
 </html>
-<!-- Deploy: Netlify aus GitHub, Branch main -->
